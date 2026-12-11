@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="MoleGenesis computational benchmark results on ESOL test split">
+  <rect width="1200" height="750" fill="#080A0B"/>
+  <rect x="24" y="24" width="1152" height="702" fill="#0D1011" stroke="#303937" stroke-width="1"/>
+
+  <text x="56" y="70" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2">COMPUTATIONAL RESULTS · PREDICTOR PERFORMANCE VS SELECTION BENCHMARK</text>
+  <line x1="24" y1="96" x2="1176" y2="96" stroke="#303937" stroke-width="1"/>
+
+  <!-- Left Panel: ESOL 166-example test split MAE -->
+  <rect x="56" y="132" width="680" height="538" fill="#121617" stroke="#303937"/>
+  <text x="84" y="172" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Predictor MAE · ESOL Test Split (n = 166)</text>
+  <text x="84" y="198" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">Unit: log10(mol/L) · Lower MAE indicates smaller prediction error</text>
+  <line x1="84" y1="220" x2="708" y2="220" stroke="#303937"/>
+
+  <!-- Bar scale: 0 to 0.80 -> width 420px (1 unit = 525px) -->
+  <!-- Gridlines -->
+  <line x1="250" y1="250" x2="250" y2="565" stroke="#303937" stroke-dasharray="3 4"/>
+  <line x1="355" y1="250" x2="355" y2="565" stroke="#303937" stroke-dasharray="3 4"/>
+  <line x1="460" y1="250" x2="460" y2="565" stroke="#303937" stroke-dasharray="3 4"/>
+  <line x1="565" y1="250" x2="565" y2="565" stroke="#303937" stroke-dasharray="3 4"/>
+  <line x1="670" y1="250" x2="670" y2="565" stroke="#303937" stroke-dasharray="3 4"/>
+
+  <text x="250" y="592" text-anchor="middle" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">0.00</text>
+  <text x="355" y="592" text-anchor="middle" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">0.20</text>
+  <text x="460" y="592" text-anchor="middle" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">0.40</text>
+  <text x="565" y="592" text-anchor="middle" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">0.60</text>
+  <text x="670" y="592" text-anchor="middle" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">0.80</text>
+
+  <!-- GNN Ensemble: 0.4681 -> 0.4681 * 525 = 245.75px -->
+  <text x="84" y="302" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">GNN Ensemble</text>
+  <rect x="250" y="274" width="246" height="42" fill="#B9FF69"/>
+  <text x="512" y="301" fill="#B9FF69" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600">0.4681 log10(mol/L)</text>
+
+  <!-- Random Forest: 0.5368 -> 0.5368 * 525 = 281.82px -->
+  <text x="84" y="398" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="16">Random Forest</text>
+  <rect x="250" y="370" width="282" height="42" fill="#7ADFE9" fill-opacity="0.75"/>
+  <text x="546" y="397" fill="#F3F4EF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">0.5368 log10(mol/L)</text>
+
+  <!-- Ridge: 0.6512 -> 0.6512 * 525 = 341.88px -->
+  <text x="84" y="494" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="16">Ridge Baseline</text>
+  <rect x="250" y="466" width="342" height="42" fill="#303937"/>
+  <text x="606" y="493" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">0.6512</text>
+
+  <text x="84" y="642" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Reproduced saved predictions across 3 molecular property datasets.</text>
+
+  <!-- Right Panel: Separate Candidate Selection Benchmark -->
+  <rect x="764" y="132" width="380" height="538" fill="#121617" stroke="#303937"/>
+  <line x1="764" y1="132" x2="1144" y2="132" stroke="#7ADFE9" stroke-width="2"/>
+  <text x="792" y="172" fill="#7ADFE9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">SEPARATE BENCHMARK</text>
+  <text x="792" y="208" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Candidate Selection</text>
+  <line x1="792" y1="228" x2="1116" y2="228" stroke="#303937"/>
+
+  <text x="792" y="268" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="15">Equal-unique-calls evaluation</text>
+  <text x="792" y="292" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="15">kept distinct from predictor MAE.</text>
+
+  <rect x="792" y="330" width="324" height="124" fill="#080A0B" stroke="#303937"/>
+  <text x="812" y="362" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">OUTCOME</text>
+  <text x="812" y="396" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">Uncertainty-aware</text>
+  <text x="812" y="420" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">selection underperformed</text>
+  <text x="812" y="440" fill="#7ADFE9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">vs. blind baseline</text>
+
+  <text x="792" y="510" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="14">Key finding: stronger ensemble</text>
+  <text x="792" y="532" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="14">regression accuracy did not guarantee</text>
+  <text x="792" y="554" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="14">superior candidate ranking under</text>
+  <text x="792" y="576" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="14">equal unique evaluation calls.</text>
+
+  <text x="792" y="642" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Computational result · no fabricated curve</text>
+</svg>

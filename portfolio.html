@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dAZAI — Applied ML, Search &amp; Voice Interfaces</title>
+  <meta
+    name="description"
+    content="Portfolio of dAZAI, undergraduate at SRM University–AP building document retrieval systems, voice interfaces, and molecular property benchmarks."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-canvas: #080a0b;
+      --bg-surface: #121617;
+      --border-hairline: #303937;
+      --text-primary: #f3f4ef;
+      --text-secondary: #abb5ae;
+      --accent-crt: #b9ff69;
+      --accent-ice: #7adfe9;
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-crt);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 20px;
+      z-index: 200;
+      padding: 10px 16px;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-crt);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      transition: top 120ms ease;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 32px;
+      }
+    }
+
+    /* Navigation */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      border-bottom: 1px solid transparent;
+      background-color: transparent;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .site-nav.is-solid {
+      background-color: rgba(8, 10, 11, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom-color: var(--border-hairline);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-nav {
+        transition: none;
+      }
+    }
+
+    .site-nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .site-nav__brand {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      padding: 4px 2px;
+    }
+
+    .site-nav__brand:hover {
+      color: var(--accent-crt);
+    }
+
+    .site-nav__links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media (min-width: 768px) {
+      .site-nav__links {
+        gap: 32px;
+      }
+    }
+
+    .site-nav__link {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      padding: 6px 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .site-nav__link:hover,
+    .site-nav__link[aria-current="page"] {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent-crt);
+    }
+
+    /* Hero & Opening Stage */
+    .opening-stage {
+      position: relative;
+      background-color: var(--bg-canvas);
+    }
+
+    @media (min-width: 768px) {
+      .opening-stage.is-animated {
+        height: 220vh;
+      }
+    }
+
+    .opening-stage__sticky {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 28px;
+      padding-top: 88px;
+      padding-bottom: 36px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .opening-stage.is-animated .opening-stage__sticky {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding-top: 68px;
+        padding-bottom: 0;
+        justify-content: center;
+      }
+
+      .opening-stage:not(.is-animated) .opening-stage__sticky {
+        min-height: 100svh;
+        padding-top: 68px;
+        padding-bottom: 0;
+        justify-content: center;
+      }
+    }
+
+    .opening-stage__canvas-layer {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-canvas);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .opening-stage__canvas-layer {
+        position: absolute;
+        inset: 0;
+        aspect-ratio: auto;
+        height: 100%;
+        z-index: 1;
+        border-top: none;
+        border-bottom: none;
+      }
+    }
+
+    .workshop-poster-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #workshop-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0;
+      transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #workshop-canvas.is-ready {
+      opacity: 1;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      width: 100%;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 24px;
+        align-items: center;
+        min-height: calc(100vh - 68px);
+        pointer-events: none;
+      }
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-copy {
+        grid-column: 1 / span 5;
+        pointer-events: auto;
+        padding-block: 32px;
+        transition: opacity 80ms linear;
+      }
+    }
+
+    .hero-wordmark {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 11vw, 10rem);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+    }
+
+    .hero-headline {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+      font-weight: 500;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      max-width: 28ch;
+    }
+
+    .hero-supporting {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 42ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      padding-top: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      letter-spacing: 0.03em;
+      transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+    }
+
+    .btn-primary:hover {
+      border-color: var(--accent-crt);
+      color: var(--accent-crt);
+      background-color: #151b1a;
+    }
+
+    .scroll-cue {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .scroll-cue {
+        position: absolute;
+        left: 32px;
+        bottom: 28px;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        pointer-events: none;
+      }
+
+      .scroll-cue__bar {
+        width: 28px;
+        height: 1px;
+        background-color: var(--accent-crt);
+      }
+    }
+
+    .plinth-handoff {
+      position: relative;
+      border-top: 1px solid var(--border-hairline);
+      background: linear-gradient(180deg, #0d1112 0%, var(--bg-canvas) 100%);
+    }
+
+    .section {
+      padding-block: 80px;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-block: 112px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .section-header {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 64px;
+      }
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-crt);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    /* Featured Editorial Rows */
+    .featured-list {
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+    }
+
+    @media (min-width: 768px) {
+      .featured-list {
+        gap: 104px;
+      }
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .project-row {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .project-row--media-left .project-row__media {
+        grid-column: 1 / span 7;
+        order: 1;
+      }
+
+      .project-row--media-left .project-row__body {
+        grid-column: 9 / span 4;
+        order: 2;
+      }
+
+      .project-row--media-right .project-row__media {
+        grid-column: 6 / span 7;
+        order: 2;
+      }
+
+      .project-row--media-right .project-row__body {
+        grid-column: 1 / span 4;
+        order: 1;
+      }
+    }
+
+    .project-row__media {
+      position: relative;
+      display: block;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .project-row:first-child .project-row__media {
+      border-top-color: rgba(185, 255, 105, 0.45);
+    }
+
+    .project-row__img-wrap {
+      overflow: hidden;
+      background-color: #0b0e0f;
+    }
+
+    .project-row__img-wrap svg {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-row__media:hover .project-row__img-wrap svg,
+    .project-row__media:focus-visible .project-row__img-wrap svg,
+    .project-row:has(.project-row__link:hover) .project-row__img-wrap svg,
+    .project-row:has(.project-row__link:focus-visible) .project-row__img-wrap svg {
+      transform: scale(1.022);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .project-row__img-wrap svg {
+        transition: none;
+      }
+      .project-row__media:hover .project-row__img-wrap svg,
+      .project-row:has(.project-row__link:hover) .project-row__img-wrap svg {
+        transform: none;
+      }
+    }
+
+    .project-row__caption {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-row__body {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .project-row__meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .project-row__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.8vw, 2.375rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .project-row__desc {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .project-row__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      padding: 4px 8px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+    }
+
+    .project-row__link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 6px 0 6px 12px;
+      border-left: 2px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+
+    .project-row__link:hover,
+    .project-row__link:focus-visible {
+      border-left-color: var(--accent-crt);
+      color: var(--accent-crt);
+    }
+
+    /* Compact Index */
+    .compact-group {
+      margin-top: 88px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .compact-group__heading {
+      margin: 0 0 28px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .compact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .compact-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .compact-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .compact-card {
+        padding: 28px 24px;
+        border-right: 1px solid var(--border-hairline);
+      }
+      .compact-card:first-child {
+        padding-left: 0;
+      }
+      .compact-card:last-child {
+        padding-right: 0;
+        border-right: none;
+      }
+    }
+
+    .compact-card__top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .compact-card__category {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .compact-card__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .compact-card__desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .compact-card__link {
+      align-self: flex-start;
+      padding-left: 10px;
+      border-left: 2px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-primary);
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .compact-card__link:hover,
+    .compact-card__link:focus-visible {
+      border-left-color: var(--accent-crt);
+      color: var(--accent-crt);
+    }
+
+    /* About */
+    .about-section {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 24px;
+        align-items: start;
+      }
+      .about-statement-col {
+        grid-column: 1 / span 6;
+      }
+      .about-roles-col {
+        grid-column: 8 / span 5;
+      }
+    }
+
+    .about-statement {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .roles-timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-left: 22px;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .roles-timeline::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: 0;
+      width: 1px;
+      height: 44%;
+      background: linear-gradient(180deg, var(--accent-crt) 0%, rgba(185, 255, 105, 0) 100%);
+    }
+
+    .role-entry {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .role-entry__org {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .role-entry__title {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding-block: 36px;
+    }
+
+    .site-footer__inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 768px) {
+      .site-footer__inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* Case Study Detail View */
+    .case-main {
+      padding-top: 108px;
+      padding-bottom: 96px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0 6px 10px;
+      border-left: 2px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 36px;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      border-left-color: var(--accent-crt);
+      color: var(--accent-crt);
+    }
+
+    .case-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .case-header {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 24px;
+        align-items: end;
+      }
+      .case-header__primary {
+        grid-column: 1 / span 8;
+      }
+      .case-header__meta {
+        grid-column: 9 / span 4;
+      }
+    }
+
+    .case-kicker {
+      margin: 0 0 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-crt);
+    }
+
+    .case-title {
+      margin: 0 0 16px;
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .case-opening {
+      margin: 0;
+      font-size: 1.1875rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 58ch;
+    }
+
+    .case-meta-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .case-meta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .case-meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .case-meta-value {
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+    }
+
+    .case-repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--accent-crt);
+      padding-top: 6px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .case-repo-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .case-artifact {
+      margin-block: 48px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .case-artifact__caption {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .case-artifact__kind {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-ice);
+    }
+
+    .case-artifact__text {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .case-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    @media (min-width: 768px) {
+      .case-body-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .case-narrative {
+        grid-column: 1 / span 7;
+      }
+      .case-sidebar {
+        grid-column: 9 / span 4;
+      }
+    }
+
+    .case-block {
+      margin-bottom: 36px;
+    }
+
+    .case-block__heading {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .case-block__text {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .metrics-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .metric-item {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .metric-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .metric-item__label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .metric-item__val {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--accent-crt);
+    }
+
+    .metric-item__context {
+      margin-top: 4px;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .case-bottom-nav {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header id="site-nav" class="site-nav">
+    <nav aria-label="Primary navigation" class="container site-nav__inner">
+      <a href="#top" class="site-nav__brand" data-nav="home">dAZAI</a>
+      <ul class="site-nav__links">
+        <li><a href="#work" class="site-nav__link" data-nav="work">Work</a></li>
+        <li><a href="#about" class="site-nav__link" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- HOME VIEW -->
+    <div id="home-view">
+      <section
+        id="opening-stage"
+        aria-label="Introduction and 3D architecture sequence"
+        class="opening-stage is-animated"
+      >
+        <div class="opening-stage__sticky">
+          <div class="container hero-grid">
+            <div id="hero-copy" class="hero-copy">
+              <h1 class="hero-wordmark">dAZAI</h1>
+              <p class="hero-headline">
+                I build tools that answer questions and put predictions to the test.
+              </p>
+              <p class="hero-supporting">
+                Undergraduate at SRM University–AP working on applied machine learning, search and
+                voice interfaces.
+              </p>
+              <div class="hero-cta-row">
+                <a href="#work" class="btn-primary">
+                  <span>Explore my work</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="opening-stage__canvas-layer">
+            <!-- Studio Poster SVG fallback (immediate render & reduced-motion fallback) -->
+            <svg
+              id="workshop-poster"
+              class="workshop-poster-svg"
+              viewBox="0 0 1600 1000"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              aria-label="Architectural Z-shaped sculpture of three interlocking black ceramic and brushed metal slabs with a recessed green seam glow suspended over a dark studio floor."
+            >
+              <defs>
+                <radialGradient id="atmoMist" cx="68%" cy="48%" r="36%">
+                  <stop offset="0%" stop-color="#153238" stop-opacity="0.65" />
+                  <stop offset="45%" stop-color="#0b181b" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#080A0B" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#000000" stop-opacity="0.95" />
+                  <stop offset="65%" stop-color="#040506" stop-opacity="0.5" />
+                  <stop offset="100%" stop-color="#080A0B" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="floorBounce" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#B9FF69" stop-opacity="0.14" />
+                  <stop offset="40%" stop-color="#7ADFE9" stop-opacity="0.09" />
+                  <stop offset="100%" stop-color="#080A0B" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="ceramicTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#22292b" />
+                  <stop offset="30%" stop-color="#111517" />
+                  <stop offset="100%" stop-color="#090b0c" />
+                </linearGradient>
+                <linearGradient id="ceramicFront" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#171d1f" />
+                  <stop offset="100%" stop-color="#0a0d0e" />
+                </linearGradient>
+                <linearGradient id="brushedUnderside" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#1c2325" />
+                  <stop offset="35%" stop-color="#313b3d" />
+                  <stop offset="65%" stop-color="#202729" />
+                  <stop offset="100%" stop-color="#14191a" />
+                </linearGradient>
+                <linearGradient id="greenSeam" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#B9FF69" stop-opacity="0.25" />
+                  <stop offset="48%" stop-color="#B9FF69" stop-opacity="1" />
+                  <stop offset="85%" stop-color="#B9FF69" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#B9FF69" stop-opacity="0.15" />
+                </linearGradient>
+                <filter id="seamGlow" x="-30%" y="-80%" width="160%" height="260%">
+                  <feGaussianBlur stdDeviation="8" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <rect width="1600" height="1000" fill="#080A0B" />
+              <rect width="1600" height="1000" fill="url(#atmoMist)" />
+              <line x1="0" y1="740" x2="1600" y2="740" stroke="#111617" stroke-width="1" />
+              <ellipse cx="1075" cy="785" rx="310" ry="44" fill="url(#floorShadow)" />
+              <ellipse cx="1075" cy="778" rx="220" ry="26" fill="url(#floorBounce)" />
+              <g transform="translate(65, 10)">
+                <polygon points="810,595 1225,625 1270,590 855,562" fill="url(#ceramicTop)" stroke="#4c5957" stroke-width="1.4" />
+                <polygon points="810,595 1225,625 1225,692 810,660" fill="url(#ceramicFront)" stroke="#384341" stroke-width="1.2" />
+                <polygon points="810,660 1225,692 1270,655 855,625" fill="url(#brushedUnderside)" />
+                <polygon points="810,595 855,562 855,625 810,660" fill="#07090a" stroke="#5c6c69" stroke-width="1.2" />
+                <polygon points="818,604 854,576 1254,602 1218,630" fill="#121a18" />
+                <polygon points="818,650 854,622 1254,648 1218,676" fill="#182220" />
+                <line x1="822" y1="628" x2="1175" y2="654" stroke="url(#greenSeam)" stroke-width="6" filter="url(#seamGlow)" />
+                <line x1="822" y1="628" x2="1175" y2="654" stroke="#E4FFC2" stroke-width="2" />
+                <polygon points="845,568 1192,298 1244,330 896,600" fill="#0b0e0f" stroke="#303937" stroke-width="1" />
+                <polygon points="835,552 1178,282 1236,304 892,576" fill="url(#ceramicTop)" stroke="#627370" stroke-width="1.5" />
+                <polygon points="1236,304 1252,324 910,596 892,576" fill="url(#brushedUnderside)" stroke="#3c4745" stroke-width="1" />
+                <line x1="835" y1="552" x2="1178" y2="282" stroke="#99adb0" stroke-width="1.5" stroke-opacity="0.7" />
+                <line x1="896" y1="564" x2="1220" y2="308" stroke="url(#greenSeam)" stroke-width="5" filter="url(#seamGlow)" />
+                <line x1="896" y1="564" x2="1220" y2="308" stroke="#E4FFC2" stroke-width="1.8" />
+                <polygon points="795,294 1212,326 1258,292 842,262" fill="url(#brushedUnderside)" />
+                <polygon points="795,232 1212,264 1212,326 795,294" fill="url(#ceramicFront)" stroke="#4c5957" stroke-width="1.3" />
+                <polygon points="795,232 842,198 1258,230 1212,264" fill="url(#ceramicTop)" stroke="#859799" stroke-width="1.5" />
+                <polygon points="1212,264 1258,230 1258,292 1212,326" fill="#0d1214" stroke="#4f6062" stroke-width="1.2" />
+                <line x1="1258" y1="230" x2="1258" y2="292" stroke="#7ADFE9" stroke-width="1.6" stroke-opacity="0.65" />
+                <line x1="795" y1="232" x2="1212" y2="264" stroke="#d9e4e6" stroke-width="1.6" stroke-opacity="0.75" />
+                <line x1="825" y1="296" x2="1192" y2="324" stroke="url(#greenSeam)" stroke-width="5.5" filter="url(#seamGlow)" />
+                <line x1="825" y1="296" x2="1192" y2="324" stroke="#E4FFC2" stroke-width="1.8" />
+              </g>
+            </svg>
+            <canvas id="workshop-canvas" aria-hidden="true"></canvas>
+          </div>
+
+          <div id="scroll-cue" class="scroll-cue" aria-hidden="true">
+            <span class="scroll-cue__bar"></span>
+            <span>Scroll to open</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Work Section -->
+      <section id="work" class="section plinth-handoff" aria-labelledby="work-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">01 · Selected Work</div>
+              <h2 id="work-heading" class="section-title">Systems, research &amp; prototypes</h2>
+            </div>
+            <span class="project-row__meta">3 featured · 3 prototypes</span>
+          </div>
+
+          <div id="featured-list" class="featured-list"></div>
+
+          <div class="compact-group">
+            <h3 class="compact-group__heading">Additional prototypes &amp; builds</h3>
+            <div id="compact-grid" class="compact-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="section about-section" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">02 · About</div>
+              <h2 id="about-heading" class="section-title">Background &amp; roles</h2>
+            </div>
+            <span class="project-row__meta">SRM University–AP</span>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-statement-col">
+              <p class="about-statement">
+                I’m dAZAI, an undergraduate at SRM University–AP. I build tools that retrieve
+                answers from university documents, recognize spoken commands and test how well
+                machine learning models predict molecular properties.
+              </p>
+            </div>
+            <div class="about-roles-col">
+              <div class="roles-timeline">
+                <div class="role-entry">
+                  <h3 class="role-entry__org">Quantum Reference and Innovation Club (QRIC)</h3>
+                  <p class="role-entry__title">Convener</p>
+                </div>
+                <div class="role-entry">
+                  <h3 class="role-entry__org">Singularity Research Lab</h3>
+                  <p class="role-entry__title">Member</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CASE STUDY DETAIL VIEW -->
+    <div id="case-view" class="case-main" hidden>
+      <div class="container" id="case-container"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>dAZAI · SRM University–AP</span>
+      <a href="#work" class="site-nav__link">Selected work ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const ARTIFACTS = {
+        asksrm: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="AskSRM explanatory architecture diagram">
+          <rect width="1200" height="750" fill="#080A0B"/>
+          <rect x="24" y="24" width="1152" height="702" fill="#0D1011" stroke="#303937"/>
+          <text x="56" y="70" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2">EXPLANATORY ARCHITECTURE DIAGRAM · RETRIEVAL FLOW</text>
+          <rect x="920" y="48" width="224" height="32" fill="#121617" stroke="#303937"/>
+          <text x="1032" y="69" text-anchor="middle" fill="#B9FF69" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="1.5">ILLUSTRATIVE EXAMPLE</text>
+          <line x1="24" y1="96" x2="1176" y2="96" stroke="#303937"/>
+          <rect x="56" y="148" width="240" height="190" fill="#121617" stroke="#303937"/>
+          <line x1="56" y1="148" x2="296" y2="148" stroke="#7ADFE9" stroke-width="2"/>
+          <text x="76" y="182" fill="#7ADFE9" font-family="ui-monospace, Menlo, monospace" font-size="12">01 · NEXT.JS CLIENT</text>
+          <text x="76" y="218" fill="#F3F4EF" font-family="sans-serif" font-size="18" font-weight="600">User Question</text>
+          <text x="76" y="252" fill="#ABB5AE" font-family="sans-serif" font-size="14">"What is the attendance</text>
+          <text x="76" y="274" fill="#ABB5AE" font-family="sans-serif" font-size="14">requirement for labs?"</text>
+          <text x="76" y="316" fill="#7ADFE9" font-family="ui-monospace, Menlo, monospace" font-size="11">+ follow-up context</text>
+          <line x1="296" y1="243" x2="348" y2="243" stroke="#303937" stroke-width="2"/>
+          <polygon points="348,238 358,243 348,248" fill="#ABB5AE"/>
+          <rect x="360" y="148" width="260" height="190" fill="#121617" stroke="#303937"/>
+          <line x1="360" y1="148" x2="620" y2="148" stroke="#B9FF69" stroke-width="2"/>
+          <text x="380" y="182" fill="#B9FF69" font-family="ui-monospace, Menlo, monospace" font-size="12">02 · FASTAPI + LANGGRAPH</text>
+          <text x="380" y="218" fill="#F3F4EF" font-family="sans-serif" font-size="18" font-weight="600">Retrieval Agent</text>
+          <text x="380" y="252" fill="#ABB5AE" font-family="sans-serif" font-size="14">Rewrites query for search</text>
+          <text x="380" y="274" fill="#ABB5AE" font-family="sans-serif" font-size="14">Evaluates chunk sufficiency</text>
+          <rect x="380" y="294" width="220" height="28" fill="#080A0B" stroke="#303937"/>
+          <text x="392" y="312" fill="#B9FF69" font-family="ui-monospace, Menlo, monospace" font-size="11">IF NO MATCH -&gt; ABSTAIN</text>
+          <line x1="620" y1="226" x2="672" y2="226" stroke="#B9FF69" stroke-width="1.5"/>
+          <polygon points="672,221 682,226 672,231" fill="#B9FF69"/>
+          <line x1="682" y1="260" x2="630" y2="260" stroke="#7ADFE9" stroke-width="1.5"/>
+          <polygon points="630,255 620,260 630,265" fill="#7ADFE9"/>
+          <rect x="684" y="148" width="230" height="190" fill="#121617" stroke="#303937"/>
+          <text x="704" y="182" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="12">03 · CHROMADB</text>
+          <text x="704" y="218" fill="#F3F4EF" font-family="sans-serif" font-size="18" font-weight="600">Indexed Passages</text>
+          <rect x="704" y="238" width="190" height="24" fill="#080A0B" stroke="#303937"/>
+          <text x="714" y="254" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="11">Chunk #14 · Academic Policy</text>
+          <rect x="704" y="268" width="190" height="24" fill="#080A0B" stroke="#303937"/>
+          <text x="714" y="284" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="11">Chunk #29 · Course Handbook</text>
+          <rect x="704" y="298" width="190" height="24" fill="#080A0B" stroke="#303937"/>
+          <text x="714" y="314" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="11">Chunk #41 · Lab Guidelines</text>
+          <line x1="914" y1="243" x2="958" y2="243" stroke="#303937" stroke-width="2"/>
+          <polygon points="958,238 968,243 958,248" fill="#B9FF69"/>
+          <rect x="970" y="148" width="174" height="190" fill="#121617" stroke="#B9FF69"/>
+          <text x="988" y="182" fill="#B9FF69" font-family="ui-monospace, Menlo, monospace" font-size="12">04 · OUTPUT</text>
+          <text x="988" y="218" fill="#F3F4EF" font-family="sans-serif" font-size="18" font-weight="600">Grounded</text>
+          <text x="988" y="240" fill="#F3F4EF" font-family="sans-serif" font-size="18" font-weight="600">Response</text>
+          <text x="988" y="276" fill="#ABB5AE" font-family="sans-serif" font-size="13">Cited from retrieved</text>
+          <text x="988" y="296" fill="#ABB5AE" font-family="sans-serif" font-size="13">university passages</text>
+          <rect x="56" y="400" width="1088" height="260" fill="#121617" stroke="#303937"/>
+          <text x="80" y="438" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="12">ILLUSTRATIVE EXAMPLE · NOT A LIVE APP SCREENSHOT</text>
+          <line x1="80" y1="454" x2="1120" y2="454" stroke="#303937"/>
+          <text x="80" y="492" fill="#7ADFE9" font-family="ui-monospace, Menlo, monospace" font-size="13">QUERY</text>
+          <text x="190" y="492" fill="#F3F4EF" font-family="sans-serif" font-size="16">What prerequisites are listed for CS electives in semester five?</text>
+          <text x="80" y="540" fill="#B9FF69" font-family="ui-monospace, Menlo, monospace" font-size="13">ANSWER</text>
+          <text x="190" y="540" fill="#ABB5AE" font-family="sans-serif" font-size="15">Grounded synthesis from retrieved syllabus chunks, with explicit citation cues.</text>
+          <text x="80" y="592" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="13">FALLBACK</text>
+          <text x="190" y="592" fill="#ABB5AE" font-family="sans-serif" font-size="15">When no indexed passage supports the question, AskSRM indicates missing evidence rather than guessing.</text>
+        </svg>`,
+        molegenesis: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="MoleGenesis computational benchmark results">
+          <rect width="1200" height="750" fill="#080A0B"/>
+          <rect x="24" y="24" width="1152" height="702" fill="#0D1011" stroke="#303937"/>
+          <text x="56" y="70" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2">COMPUTATIONAL RESULTS · PREDICTOR PERFORMANCE VS SELECTION BENCHMARK</text>
+          <line x1="24" y1="96" x2="1176" y2="96" stroke="#303937"/>
+          <rect x="56" y="132" width="680" height="538" fill="#121617" stroke="#303937"/>
+          <text x="84" y="172" fill="#F3F4EF" font-family="sans-serif" font-size="22" font-weight="600">Predictor MAE · ESOL Test Split (n = 166)</text>
+          <text x="84" y="198" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="13">Unit: log10(mol/L) · Lower MAE indicates smaller prediction error</text>
+          <line x1="84" y1="220" x2="708" y2="220" stroke="#303937"/>
+          <line x1="250" y1="250" x2="250" y2="565" stroke="#303937" stroke-dasharray="3 4"/>
+          <line x1="355" y1="250" x2="355" y2="565" stroke="#303937" stroke-dasharray="3 4"/>
+          <line x1="460" y1="250" x2="460" y2="565" stroke="#303937" stroke-dasharray="3 4"/>
+          <line x1="565" y1="250" x2="565" y2="565" stroke="#303937" stroke-dasharray="3 4"/>
+          <line x1="670" y1="250" x2="670" y2="565" stroke="#303937" stroke-dasharray="3 4"/>
+          <text x="250" y="592" text-anchor="middle" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="12">0.00</text>
+          <text x="355" y="592" text-anchor="middle" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="12">0.20</text>
+          <text x="460" y="592" text-anchor="middle" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="12">0.40</text>
+          <text x="565" y="592" text-anchor="middle" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="12">0.60</text>
+          <text x="670" y="592" text-anchor="middle" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="12">0.80</text>
+          <text x="84" y="302" fill="#F3F4EF" font-family="sans-serif" font-size="16" font-weight="600">GNN Ensemble</text>
+          <rect x="250" y="274" width="246" height="42" fill="#B9FF69"/>
+          <text x="512" y="301" fill="#B9FF69" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600">0.4681 log10(mol/L)</text>
+          <text x="84" y="398" fill="#ABB5AE" font-family="sans-serif" font-size="16">Random Forest</text>
+          <rect x="250" y="370" width="282" height="42" fill="#7ADFE9" fill-opacity="0.75"/>
+          <text x="546" y="397" fill="#F3F4EF" font-family="ui-monospace, Menlo, monospace" font-size="15">0.5368 log10(mol/L)</text>
+          <text x="84" y="494" fill="#ABB5AE" font-family="sans-serif" font-size="16">Ridge Baseline</text>
+          <rect x="250" y="466" width="342" height="42" fill="#303937"/>
+          <text x="606" y="493" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="15">0.6512</text>
+          <text x="84" y="642" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="12">Reproduced saved predictions across 3 molecular property datasets.</text>
+          <rect x="764" y="132" width="380" height="538" fill="#121617" stroke="#303937"/>
+          <line x1="764" y1="132" x2="1144" y2="132" stroke="#7ADFE9" stroke-width="2"/>
+          <text x="792" y="172" fill="#7ADFE9" font-family="ui-monospace, Menlo, monospace" font-size="12">SEPARATE BENCHMARK</text>
+          <text x="792" y="208" fill="#F3F4EF" font-family="sans-serif" font-size="22" font-weight="600">Candidate Selection</text>
+          <line x1="792" y1="228" x2="1116" y2="228" stroke="#303937"/>
+          <text x="792" y="268" fill="#ABB5AE" font-family="sans-serif" font-size="15">Equal-unique-calls evaluation</text>
+          <text x="792" y="292" fill="#ABB5AE" font-family="sans-serif" font-size="15">kept distinct from predictor MAE.</text>
+          <rect x="792" y="330" width="324" height="124" fill="#080A0B" stroke="#303937"/>
+          <text x="812" y="362" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="12">OUTCOME</text>
+          <text x="812" y="396" fill="#F3F4EF" font-family="sans-serif" font-size="18" font-weight="600">Uncertainty-aware</text>
+          <text x="812" y="420" fill="#F3F4EF" font-family="sans-serif" font-size="18" font-weight="600">selection underperformed</text>
+          <text x="812" y="440" fill="#7ADFE9" font-family="ui-monospace, Menlo, monospace" font-size="13">vs. blind baseline</text>
+        </svg>`,
+        devflow: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="DevFlow demo scenario">
+          <rect width="1200" height="750" fill="#080A0B"/>
+          <rect x="24" y="24" width="1152" height="702" fill="#0D1011" stroke="#303937"/>
+          <text x="56" y="70" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2">WORKFLOW ILLUSTRATION · MILESTONE EVIDENCE REVIEW</text>
+          <rect x="940" y="48" width="204" height="32" fill="#121617" stroke="#303937"/>
+          <text x="1042" y="69" text-anchor="middle" fill="#7ADFE9" font-family="ui-monospace, Menlo, monospace" font-size="12">DEMO SCENARIO</text>
+          <line x1="24" y1="96" x2="1176" y2="96" stroke="#303937"/>
+          <rect x="56" y="136" width="1088" height="220" fill="#121617" stroke="#303937"/>
+          <line x1="56" y1="136" x2="56" y2="356" stroke="#B9FF69" stroke-width="4"/>
+          <text x="88" y="176" fill="#B9FF69" font-family="ui-monospace, Menlo, monospace" font-size="12">REQUIREMENT 01 · EVIDENCE MATCHED</text>
+          <text x="88" y="214" fill="#F3F4EF" font-family="sans-serif" font-size="24" font-weight="600">Sign-in flow &amp; token issuance</text>
+          <text x="88" y="248" fill="#ABB5AE" font-family="sans-serif" font-size="15">Client milestone expects verified authentication entry and session issuance.</text>
+          <rect x="88" y="274" width="690" height="54" fill="#080A0B" stroke="#303937"/>
+          <text x="108" y="306" fill="#B9FF69" font-family="ui-monospace, Menlo, monospace" font-size="13">GITHUB COMMIT · SUPPORTING EVIDENCE</text>
+          <text x="415" y="306" fill="#F3F4EF" font-family="ui-monospace, Menlo, monospace" font-size="13">feat(auth): verify sign-in handler</text>
+          <rect x="820" y="274" width="290" height="54" fill="#080A0B" stroke="#B9FF69"/>
+          <text x="965" y="306" text-anchor="middle" fill="#B9FF69" font-family="ui-monospace, Menlo, monospace" font-size="13">EVIDENCE ATTACHED</text>
+          <rect x="56" y="388" width="1088" height="220" fill="#121617" stroke="#303937"/>
+          <line x1="56" y1="388" x2="56" y2="608" stroke="#7ADFE9" stroke-width="4"/>
+          <text x="88" y="428" fill="#7ADFE9" font-family="ui-monospace, Menlo, monospace" font-size="12">REQUIREMENT 02 · PROOF MISSING</text>
+          <text x="88" y="466" fill="#F3F4EF" font-family="sans-serif" font-size="24" font-weight="600">Session revocation test</text>
+          <text x="88" y="500" fill="#ABB5AE" font-family="sans-serif" font-size="15">Reviewer sees missing test verification before approving milestone sign-off.</text>
+          <rect x="88" y="526" width="690" height="54" fill="#080A0B" stroke="#303937" stroke-dasharray="4 4"/>
+          <text x="108" y="558" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="13">NO MATCHING VERIFICATION RUN YET · REVOCATION SUITE</text>
+          <rect x="820" y="526" width="290" height="54" fill="#080A0B" stroke="#7ADFE9"/>
+          <text x="965" y="558" text-anchor="middle" fill="#7ADFE9" font-family="ui-monospace, Menlo, monospace" font-size="13">PENDING SIGN-OFF</text>
+        </svg>`,
+        "voice-enabled-rag": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Voice-Enabled RAG pipeline diagram">
+          <rect width="1200" height="700" fill="#080A0B"/>
+          <rect x="24" y="24" width="1152" height="652" fill="#0D1011" stroke="#303937"/>
+          <text x="56" y="70" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2">PIPELINE DIAGRAM · APPLIED AI PROTOTYPE</text>
+          <line x1="24" y1="96" x2="1176" y2="96" stroke="#303937"/>
+          <rect x="56" y="180" width="236" height="240" fill="#121617" stroke="#303937"/>
+          <line x1="56" y1="180" x2="292" y2="180" stroke="#7ADFE9" stroke-width="2"/>
+          <text x="78" y="220" fill="#7ADFE9" font-family="ui-monospace, Menlo, monospace" font-size="12">01 · INPUT</text>
+          <text x="78" y="260" fill="#F3F4EF" font-family="sans-serif" font-size="22" font-weight="600">Speech Input</text>
+          <text x="78" y="302" fill="#ABB5AE" font-family="sans-serif" font-size="14">Spoken user query</text>
+          <rect x="344" y="180" width="236" height="240" fill="#121617" stroke="#303937"/>
+          <text x="366" y="220" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="12">02 · ASR</text>
+          <text x="366" y="260" fill="#F3F4EF" font-family="sans-serif" font-size="22" font-weight="600">Transcription</text>
+          <text x="366" y="302" fill="#ABB5AE" font-family="sans-serif" font-size="14">Speech-to-text query</text>
+          <rect x="632" y="180" width="236" height="240" fill="#121617" stroke="#B9FF69"/>
+          <text x="654" y="220" fill="#B9FF69" font-family="ui-monospace, Menlo, monospace" font-size="12">03 · VECTOR DB</text>
+          <text x="654" y="260" fill="#F3F4EF" font-family="sans-serif" font-size="22" font-weight="600">Retrieval</text>
+          <text x="654" y="302" fill="#ABB5AE" font-family="sans-serif" font-size="14">Chunking &amp; metadata</text>
+          <rect x="920" y="180" width="224" height="240" fill="#121617" stroke="#303937"/>
+          <text x="942" y="220" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="12">04 · GENERATION</text>
+          <text x="942" y="260" fill="#F3F4EF" font-family="sans-serif" font-size="22" font-weight="600">Grounded Answer</text>
+          <rect x="56" y="486" width="1088" height="128" fill="#121617" stroke="#303937"/>
+          <text x="80" y="528" fill="#7ADFE9" font-family="ui-monospace, Menlo, monospace" font-size="13">DATASET REFERENCE · ai4bharat/MSMARCO-XI</text>
+          <text x="80" y="566" fill="#ABB5AE" font-family="sans-serif" font-size="15">Explores chunking strategies, metadata attachment, and retrieval evaluation.</text>
+        </svg>`,
+        "local-voice-command-recognizer": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Voice Command Recognizer waveform and split accuracy">
+          <rect width="1200" height="700" fill="#080A0B"/>
+          <rect x="24" y="24" width="1152" height="652" fill="#0D1011" stroke="#303937"/>
+          <text x="56" y="70" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2">ML PROTOTYPE · ILLUSTRATIVE WAVEFORM ACCENT &amp; HELD-OUT SPLIT</text>
+          <line x1="24" y1="96" x2="1176" y2="96" stroke="#303937"/>
+          <g transform="translate(80, 260)">
+            <line x1="0" y1="0" x2="1040" y2="0" stroke="#303937"/>
+            <rect x="140" y="-92" width="10" height="184" fill="#B9FF69"/>
+            <rect x="188" y="-108" width="10" height="216" fill="#B9FF69"/>
+            <rect x="236" y="-56" width="10" height="112" fill="#7ADFE9"/>
+            <rect x="356" y="-88" width="10" height="176" fill="#B9FF69"/>
+            <rect x="524" y="-114" width="10" height="228" fill="#B9FF69"/>
+            <rect x="692" y="-96" width="10" height="192" fill="#B9FF69"/>
+            <rect x="812" y="-82" width="10" height="164" fill="#B9FF69"/>
+          </g>
+          <rect x="56" y="454" width="340" height="168" fill="#121617" stroke="#B9FF69"/>
+          <text x="80" y="492" fill="#B9FF69" font-family="ui-monospace, Menlo, monospace" font-size="12">HELD-OUT TEST ACCURACY</text>
+          <text x="80" y="556" fill="#F3F4EF" font-family="sans-serif" font-size="48" font-weight="700">80.25%</text>
+          <text x="80" y="594" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="13">81-sample held-out test set</text>
+          <rect x="430" y="454" width="340" height="168" fill="#121617" stroke="#303937"/>
+          <text x="454" y="492" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="12">LOCAL CORPUS</text>
+          <text x="454" y="556" fill="#F3F4EF" font-family="sans-serif" font-size="48" font-weight="700">540</text>
+          <text x="454" y="594" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="13">Locally collected recordings</text>
+          <rect x="804" y="454" width="340" height="168" fill="#121617" stroke="#303937"/>
+          <text x="828" y="492" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="12">COMMAND VOCABULARY</text>
+          <text x="828" y="556" fill="#F3F4EF" font-family="sans-serif" font-size="48" font-weight="700">27</text>
+          <text x="828" y="594" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="13">Distinct spoken commands</text>
+        </svg>`,
+        docufind: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="DocuFind desktop search workflow">
+          <rect width="1200" height="700" fill="#080A0B"/>
+          <rect x="24" y="24" width="1152" height="652" fill="#0D1011" stroke="#303937"/>
+          <text x="56" y="70" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2">WORKFLOW DIAGRAM · DESKTOP SEARCH PROTOTYPE (C++ · SQLITE)</text>
+          <line x1="24" y1="96" x2="1176" y2="96" stroke="#303937"/>
+          <rect x="56" y="176" width="320" height="320" fill="#121617" stroke="#303937"/>
+          <line x1="56" y1="176" x2="376" y2="176" stroke="#7ADFE9" stroke-width="2"/>
+          <text x="84" y="218" fill="#7ADFE9" font-family="ui-monospace, Menlo, monospace" font-size="12">01 · FOLDER SELECTION</text>
+          <text x="84" y="258" fill="#F3F4EF" font-family="sans-serif" font-size="24" font-weight="600">Select Folder</text>
+          <rect x="440" y="176" width="320" height="320" fill="#121617" stroke="#B9FF69"/>
+          <text x="468" y="218" fill="#B9FF69" font-family="ui-monospace, Menlo, monospace" font-size="12">02 · KEYWORD QUERY</text>
+          <text x="468" y="258" fill="#F3F4EF" font-family="sans-serif" font-size="24" font-weight="600">SQLite Lookup</text>
+          <rect x="824" y="176" width="320" height="320" fill="#121617" stroke="#303937"/>
+          <text x="852" y="218" fill="#ABB5AE" font-family="ui-monospace, Menlo, monospace" font-size="12">03 · RESULTS</text>
+          <text x="852" y="258" fill="#F3F4EF" font-family="sans-serif" font-size="24" font-weight="600">Matching Files</text>
+        </svg>`,
+      };
+
+      const PROJECTS = [
+        {
+          slug: "asksrm",
+          title: "AskSRM",
+          category: "University document Q&A",
+          tier: "featured",
+          oneLiner: "Ask questions about university courses and policies and get answers grounded in indexed documents.",
+          openingStatement: "AskSRM turns static university policy and course documents into a conversational Q&A workflow grounded directly in retrieved text.",
+          roleSummary: "System architecture & full-stack implementation",
+          attribution: null,
+          datasetName: null,
+          problem: "Academic handbooks, course syllabi, and campus policies sit across fragmented documents, making quick verification difficult when students need exact rules or prerequisites.",
+          howItWorks: "A Next.js web interface sends user questions and conversation context to a FastAPI backend. Inside the backend, a LangGraph agent queries indexed university document chunks stored in ChromaDB, inspects the retrieved passages, and generates an answer constrained to that context—supporting follow-up turns while explicitly stating when indexed sources lack supporting information.",
+          whatWasTestedOrBuilt: "Built the end-to-end Next.js client, FastAPI service layer, ChromaDB document chunk indexing, and LangGraph retrieval loop with multi-turn follow-up handling and abstention behavior on unsupported queries.",
+          techStack: ["Next.js", "FastAPI", "LangGraph", "ChromaDB"],
+          repositoryUrl: "https://github.com/sonic-08/asksrm-vz",
+          kindLabel: "Explanatory Diagram · Illustrative Query",
+          caption: "Diagram of the retrieval flow from question input through ChromaDB chunk lookup to grounded response. Example query and answer shown are illustrative, not a live app capture.",
+          measuredResults: [],
+        },
+        {
+          slug: "molegenesis",
+          title: "MoleGenesis",
+          category: "Chemistry ML research project",
+          tier: "featured",
+          oneLiner: "Evaluate molecular property models and test how uncertainty affects candidate ranking.",
+          openingStatement: "MoleGenesis benchmarks molecular property predictors across standard datasets and isolates whether model uncertainty actually improves candidate selection.",
+          roleSummary: "Research implementation & empirical benchmarking",
+          attribution: null,
+          datasetName: "ESOL (166-example test split) + 2 additional molecular property datasets",
+          problem: "Predictive accuracy on held-out chemical splits does not automatically translate into better active or uncertainty-guided candidate selection—mixing those two evaluations obscures where a method actually helps.",
+          howItWorks: "Reproduced saved predictions across three molecular property datasets and benchmarked graph neural network (GNN) ensembles against ridge regression and random forest baselines. Predictor error (MAE) is evaluated separately from candidate-selection outcomes under an equal-unique-calls budget.",
+          whatWasTestedOrBuilt: "Measured computational results on the 166-example ESOL test split show the GNN ensemble achieving 0.4681 log₁₀(mol/L) MAE, outperforming Random Forest (0.5368) and Ridge (0.6512). In the separate equal-unique-calls candidate-selection benchmark, the uncertainty-aware selection strategy underperformed the blind baseline.",
+          techStack: ["PyTorch", "GNN Ensembles", "scikit-learn", "ESOL"],
+          repositoryUrl: "https://github.com/sonic-08/MoleGenesis",
+          kindLabel: "Computational Results · ESOL Benchmark",
+          caption: "Computational results on the 166-example ESOL test split (lower MAE is better), plotted separately from the equal-unique-calls candidate-selection benchmark where uncertainty-aware selection underperformed the blind baseline.",
+          measuredResults: [
+            { label: "GNN Ensemble (ESOL)", value: "0.4681 log₁₀(mol/L) MAE", context: "Computational result · 166-example ESOL test split" },
+            { label: "Random Forest (ESOL)", value: "0.5368 log₁₀(mol/L) MAE", context: "Computational result · 166-example ESOL test split" },
+            { label: "Ridge Baseline (ESOL)", value: "0.6512 log₁₀(mol/L) MAE", context: "Computational result · 166-example ESOL test split" },
+            { label: "Candidate Selection", value: "Underperformed blind baseline", context: "Computational result · Separate equal-unique-calls benchmark" },
+          ],
+        },
+        {
+          slug: "devflow",
+          title: "DevFlow",
+          category: "Team project",
+          tier: "featured",
+          oneLiner: "Bring GitHub evidence into client milestone reviews.",
+          openingStatement: "DevFlow connects client milestone requirements directly to repository commits and checks so reviewers can spot missing proof before sign-off.",
+          roleSummary: "Team collaborator",
+          attribution: "Team project hosted at Tharunnagabramhagna/DevFlow.",
+          datasetName: null,
+          problem: "Client milestone reviews often rely on status summaries disconnected from actual code changes, forcing reviewers to dig through pull requests or accept sign-off without clear verification.",
+          howItWorks: "DevFlow maps each stated delivery requirement to supporting GitHub repository artifacts—commits, pull requests, and verification checks—highlighting items backed by evidence alongside checks that remain pending.",
+          whatWasTestedOrBuilt: "Designed an annotated milestone-review view where a reviewer inspects requirement-to-evidence bindings (such as a verified sign-in commit next to a pending session revocation test) before approving a milestone.",
+          techStack: ["GitHub Evidence", "Milestone Review", "Web App"],
+          repositoryUrl: "https://github.com/Tharunnagabramhagna/DevFlow",
+          kindLabel: "Workflow Illustration · Demo Scenario",
+          caption: "Demo scenario workflow illustration: the sign-in requirement shows linked commit evidence while the session revocation test remains pending before sign-off.",
+          measuredResults: [],
+        },
+        {
+          slug: "voice-enabled-rag",
+          title: "Voice-Enabled RAG",
+          category: "Applied AI prototype",
+          tier: "compact",
+          oneLiner: "Ask a spoken question and get an answer grounded in retrieved text.",
+          openingStatement: "An applied AI prototype linking speech transcription directly into vector chunk retrieval and grounded answer generation.",
+          roleSummary: "Prototype design & retrieval experimentation",
+          attribution: null,
+          datasetName: "ai4bharat/MSMARCO-XI",
+          problem: "Spoken questions introduce transcription variance and conversational phrasing that alter how dense or metadata-filtered retrievers surface source passages.",
+          howItWorks: "Audio input passes through speech-to-text transcription before querying a vector database of indexed passages. Retrieved chunks and metadata are then passed to a generator to produce a grounded response. Experiments examine how chunking strategies, metadata attachment, and retrieval evaluation shape the context reaching the model, referencing the ai4bharat/MSMARCO-XI dataset.",
+          whatWasTestedOrBuilt: "Constructed the end-to-end speech-to-RAG pipeline architecture and chunking/metadata experimentation setup using ai4bharat/MSMARCO-XI. Quantitative retrieval metrics and a live demo are not yet published.",
+          techStack: ["Speech-to-Text", "Vector DB", "RAG", "ai4bharat/MSMARCO-XI"],
+          repositoryUrl: null,
+          kindLabel: "Pipeline Diagram",
+          caption: "Architecture diagram of the voice-to-RAG pipeline exploring chunking strategies, metadata, and retrieval evaluation against ai4bharat/MSMARCO-XI.",
+          measuredResults: [],
+        },
+        {
+          slug: "local-voice-command-recognizer",
+          title: "Local Voice Command Recognizer",
+          category: "ML prototype",
+          tier: "compact",
+          oneLiner: "Classify 27 spoken commands from a locally collected dataset.",
+          openingStatement: "A speech command classification prototype trained and evaluated on a custom 540-recording dataset across 27 commands.",
+          roleSummary: "Dataset collection, training & evaluation",
+          attribution: null,
+          datasetName: "Locally collected 27-command corpus (540 recordings)",
+          problem: "Off-the-shelf wake-word datasets rarely match local speaker acoustics or custom 27-command vocabularies without dedicated recording and evaluation.",
+          howItWorks: "Recorded 540 spoken audio samples spanning 27 command classes locally, extracted acoustic features, and trained a supervised classifier evaluated against a strict held-out split.",
+          whatWasTestedOrBuilt: "Evaluated on an 81-sample held-out test set, the model achieved 80.25% classification accuracy across the 27 command classes.",
+          techStack: ["Audio ML", "27 Classes", "540 Recordings"],
+          repositoryUrl: null,
+          kindLabel: "Illustrative Accent · Measured Split Summary",
+          caption: "Waveform graphic shown as an illustrative accent alongside the measured 80.25% accuracy on an 81-sample held-out test set (540 total recordings across 27 commands).",
+          measuredResults: [
+            { label: "Held-out Test Accuracy", value: "80.25%", context: "Evaluated on an 81-sample held-out test set" },
+            { label: "Dataset Size", value: "540 recordings", context: "27 distinct spoken command classes" },
+          ],
+        },
+        {
+          slug: "docufind",
+          title: "DocuFind",
+          category: "Desktop search project",
+          tier: "compact",
+          oneLiner: "Search the contents of files in a selected folder.",
+          openingStatement: "A lightweight desktop-oriented file content search prototype built in C++ backed by SQLite.",
+          roleSummary: "Desktop prototype implementation",
+          attribution: null,
+          datasetName: null,
+          problem: "Searching inside local project folders quickly without cloud indexing requires fast file traversal and a compact embedded index.",
+          howItWorks: "The user selects a target folder, enters a keyword query, and DocuFind queries an embedded SQLite index populated in C++ to surface matching files.",
+          whatWasTestedOrBuilt: "Implemented the C++ and SQLite indexing and keyword lookup flow from folder selection through matching file results.",
+          techStack: ["C++", "SQLite", "Desktop Prototype"],
+          repositoryUrl: null,
+          kindLabel: "Workflow Diagram",
+          caption: "Diagram of the desktop search workflow from folder selection to keyword entry and matching files using C++ and SQLite.",
+          measuredResults: [],
+        },
+      ];
+
+      // Render Featured Rows & Compact Grid
+      const featuredRoot = document.getElementById("featured-list");
+      const compactRoot = document.getElementById("compact-grid");
+
+      PROJECTS.filter((p) => p.tier === "featured").forEach((project, idx) => {
+        const alignClass = idx % 2 === 0 ? "project-row--media-right" : "project-row--media-left";
+        const article = document.createElement("article");
+        article.className = `project-row ${alignClass}`;
+        article.innerHTML = `
+          <a href="#work/${project.slug}" class="project-row__media" aria-label="Open ${project.title} case study">
+            <div class="project-row__img-wrap">${ARTIFACTS[project.slug]}</div>
+            <div class="project-row__caption">
+              <span>${project.kindLabel}</span>
+              <span>${project.category}</span>
+            </div>
+          </a>
+          <div class="project-row__body">
+            <span class="project-row__meta">${project.category}</span>
+            <h3 class="project-row__title">${project.title}</h3>
+            <p class="project-row__desc">${project.oneLiner}</p>
+            <div class="project-row__tags">${project.techStack.map((t) => `<span class="tech-tag">${t}</span>`).join("")}</div>
+            <a href="#work/${project.slug}" class="project-row__link">
+              <span>View case study</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        `;
+        featuredRoot.appendChild(article);
+      });
+
+      PROJECTS.filter((p) => p.tier === "compact").forEach((project) => {
+        const card = document.createElement("article");
+        card.className = "compact-card";
+        card.innerHTML = `
+          <div class="compact-card__top">
+            <span class="compact-card__category">${project.category}</span>
+            <h4 class="compact-card__title">${project.title}</h4>
+            <p class="compact-card__desc">${project.oneLiner}</p>
+          </div>
+          <a href="#work/${project.slug}" class="compact-card__link">Read overview →</a>
+        `;
+        compactRoot.appendChild(card);
+      });
+
+      // Hash Router for Case Studies
+      const homeView = document.getElementById("home-view");
+      const caseView = document.getElementById("case-view");
+      const caseContainer = document.getElementById("case-container");
+      const navEl = document.getElementById("site-nav");
+
+      function renderRoute() {
+        const hash = window.location.hash || "";
+        if (hash.startsWith("#work/")) {
+          const slug = hash.slice("#work/".length);
+          const project = PROJECTS.find((p) => p.slug === slug);
+          if (project) {
+            homeView.hidden = true;
+            caseView.hidden = false;
+            navEl.classList.add("is-solid");
+            caseContainer.innerHTML = `
+              <a href="#work" class="back-link"><span aria-hidden="true">←</span><span>Back to Work</span></a>
+              <header class="case-header">
+                <div class="case-header__primary">
+                  <p class="case-kicker">${project.category}</p>
+                  <h1 class="case-title">${project.title}</h1>
+                  <p class="case-opening">${project.openingStatement}</p>
+                </div>
+                <aside class="case-header__meta">
+                  <div class="case-meta-card">
+                    <div class="case-meta-row">
+                      <span class="case-meta-label">Role</span>
+                      <span class="case-meta-value">${project.roleSummary}</span>
+                    </div>
+                    ${project.attribution ? `<div class="case-meta-row"><span class="case-meta-label">Attribution</span><span class="case-meta-value">${project.attribution}</span></div>` : ""}
+                    ${project.datasetName ? `<div class="case-meta-row"><span class="case-meta-label">Dataset</span><span class="case-meta-value" style="font-family:var(--font-mono)">${project.datasetName}</span></div>` : ""}
+                    <div class="case-meta-row">
+                      <span class="case-meta-label">Stack</span>
+                      <div class="project-row__tags">${project.techStack.map((t) => `<span class="tech-tag">${t}</span>`).join("")}</div>
+                    </div>
+                    ${project.repositoryUrl ? `<a href="${project.repositoryUrl}" target="_blank" rel="noopener noreferrer" class="case-repo-link"><span>Repository on GitHub</span><span aria-hidden="true">↗</span></a>` : ""}
+                  </div>
+                </aside>
+              </header>
+              <figure class="case-artifact">
+                ${ARTIFACTS[project.slug]}
+                <figcaption class="case-artifact__caption">
+                  <span class="case-artifact__kind">${project.kindLabel}</span>
+                  <p class="case-artifact__text">${project.caption}</p>
+                </figcaption>
+              </figure>
+              <div class="case-body-grid">
+                <div class="case-narrative">
+                  <section class="case-block"><h2 class="case-block__heading">Problem</h2><p class="case-block__text">${project.problem}</p></section>
+                  <section class="case-block"><h2 class="case-block__heading">How it works</h2><p class="case-block__text">${project.howItWorks}</p></section>
+                  <section class="case-block"><h2 class="case-block__heading">What was tested or built</h2><p class="case-block__text">${project.whatWasTestedOrBuilt}</p></section>
+                </div>
+                <aside class="case-sidebar">
+                  ${
+                    project.measuredResults.length
+                      ? `<section class="metrics-panel" aria-label="Measured results">
+                          <h2 class="case-block__heading">Measured Results</h2>
+                          ${project.measuredResults
+                            .map(
+                              (m) => `<div class="metric-item"><div class="metric-item__label">${m.label}</div><div class="metric-item__val">${m.value}</div><div class="metric-item__context">${m.context}</div></div>`
+                            )
+                            .join("")}
+                        </section>`
+                      : ""
+                  }
+                </aside>
+              </div>
+              <div class="case-bottom-nav">
+                <a href="#work" class="back-link" style="margin-bottom:0"><span aria-hidden="true">←</span><span>Back to Work</span></a>
+                ${project.repositoryUrl ? `<a href="${project.repositoryUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary"><span>Open Repository</span><span aria-hidden="true">↗</span></a>` : ""}
+              </div>
+            `;
+            window.scrollTo(0, 0);
+            return;
+          }
+        }
+
+        caseView.hidden = true;
+        homeView.hidden = false;
+        if (hash === "#top") {
+          window.scrollTo(0, 0);
+        } else if (hash === "#work" || hash === "#about") {
+          const target = document.getElementById(hash.slice(1));
+          if (target) target.scrollIntoView();
+        }
+        updateNavAndScroll();
+      }
+
+      // Opening Stage Scroll & Lightweight 3D Projection Canvas
+      const stage = document.getElementById("opening-stage");
+      const heroCopy = document.getElementById("hero-copy");
+      const scrollCue = document.getElementById("scroll-cue");
+      const canvas = document.getElementById("workshop-canvas");
+      const poster = document.getElementById("workshop-poster");
+      const ctx = canvas.getContext("2d");
+
+      const motionMql = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const desktopMql = window.matchMedia("(min-width: 768px)");
+      const fineMql = window.matchMedia("(pointer: fine)");
+
+      let scrollProgress = 0;
+      let inViewport = true;
+      const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
+
+      function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+      function smoothstep(e0, e1, x) {
+        const t = clamp01((x - e0) / (e1 - e0));
+        return t * t * (3 - 2 * t);
+      }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+
+      function updateNavAndScroll() {
+        const isDesktop = desktopMql.matches;
+        const reduced = motionMql.matches;
+        stage.classList.toggle("is-animated", isDesktop && !reduced);
+
+        if (!caseView.hidden) {
+          navEl.classList.add("is-solid");
+          return;
+        }
+        navEl.classList.toggle("is-solid", window.scrollY > 24);
+
+        if (!isDesktop || reduced) {
+          scrollProgress = 0;
+          heroCopy.style.opacity = "1";
+          heroCopy.style.pointerEvents = "auto";
+          if (scrollCue) scrollCue.style.opacity = "1";
+          return;
+        }
+
+        const rect = stage.getBoundingClientRect();
+        const scrollable = Math.max(1, stage.offsetHeight - window.innerHeight);
+        scrollProgress = clamp01(-rect.top / scrollable);
+
+        const fade = scrollProgress <= 0.06 ? 1 : scrollProgress >= 0.3 ? 0 : 1 - (scrollProgress - 0.06) / 0.24;
+        heroCopy.style.opacity = String(fade);
+        heroCopy.style.pointerEvents = fade < 0.15 ? "none" : "auto";
+        if (scrollCue) {
+          const cueFade = scrollProgress <= 0.02 ? 1 : scrollProgress >= 0.18 ? 0 : 1 - (scrollProgress - 0.02) / 0.16;
+          scrollCue.style.opacity = String(cueFade);
+        }
+      }
+
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver((entries) => {
+          inViewport = entries.some((e) => e.isIntersecting);
+        }, { threshold: 0.01 });
+        obs.observe(stage);
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        if (!fineMql.matches || motionMql.matches || e.pointerType !== "mouse") return;
+        pointer.x = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
+        pointer.y = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
+      }, { passive: true });
+      document.addEventListener("mouseleave", () => { pointer.x = 0; pointer.y = 0; });
+
+      // Software 3D Slab Renderer (works 100% offline/file:// with exact scroll choreography)
+      function rotPoint(v, rx, ry, rz) {
+        let [x, y, z] = v;
+        // Z
+        let cz = Math.cos(rz), sz = Math.sin(rz);
+        [x, y] = [x * cz - y * sz, x * sz + y * cz];
+        // Y
+        let cy = Math.cos(ry), sy = Math.sin(ry);
+        [x, z] = [x * cy + z * sy, -x * sy + z * cy];
+        // X
+        let cx = Math.cos(rx), sx = Math.sin(rx);
+        [y, z] = [y * cx - z * sx, y * sx + z * cx];
+        return [x, y, z];
+      }
+
+      function drawSlab(w, h, d, pos, rot, cam, look, fovScale, width, height, greenSweep, isOpenCavity) {
+        const hw = w / 2, hh = h / 2, hd = d / 2;
+        const corners = [
+          [-hw, -hh, -hd], [hw, -hh, -hd], [hw, hh, -hd], [-hw, hh, -hd],
+          [-hw, -hh, hd], [hw, -hh, hd], [hw, hh, hd], [-hw, hh, hd]
+        ].map((p) => {
+          const r = rotPoint(p, rot[0], rot[1], rot[2]);
+          return [r[0] + pos[0], r[1] + pos[1], r[2] + pos[2]];
+        });
+
+        // Camera transform (yaw/pitch lookAt)
+        const dx = look[0] - cam[0], dy = look[1] - cam[1], dz = look[2] - cam[2];
+        const yaw = -Math.atan2(dx, -dz);
+        const distXZ = Math.hypot(dx, dz);
+        const pitch = Math.atan2(dy, distXZ);
+
+        const proj = corners.map((p) => {
+          let x = p[0] - cam[0], y = p[1] - cam[1], z = p[2] - cam[2];
+          const cy = Math.cos(-yaw), sy = Math.sin(-yaw);
+          [x, z] = [x * cy + z * sy, -x * sy + z * cy];
+          const cp = Math.cos(-pitch), sp = Math.sin(-pitch);
+          [y, z] = [y * cp - z * sp, y * sp + z * cp];
+          const depth = -z;
+          if (depth < 0.25) return null;
+          const s = fovScale / depth;
+          return [width / 2 + x * s, height / 2 - y * s, depth];
+        });
+
+        if (proj.some((p) => !p)) return;
+
+        const faces = [
+          { idx: [4, 5, 6, 7], fill: "#121719" },
+          { idx: [0, 3, 2, 1], fill: "#0c0f10" },
+          { idx: [3, 7, 6, 2], fill: "#1a2022" },
+          { idx: [0, 1, 5, 4], fill: "#232c2e" },
+          { idx: [0, 4, 7, 3], fill: isOpenCavity ? "#090d0c" : "#101517" },
+          { idx: [1, 2, 6, 5], fill: "#13191b" },
+        ];
+
+        faces
+          .map((f) => ({
+            ...f,
+            avgZ: f.idx.reduce((acc, i) => acc + proj[i][2], 0) / 4,
+          }))
+          .sort((a, b) => b.avgZ - a.avgZ)
+          .forEach((f) => {
+            ctx.beginPath();
+            ctx.moveTo(proj[f.idx[0]][0], proj[f.idx[0]][1]);
+            for (let i = 1; i < 4; i++) ctx.lineTo(proj[f.idx[i]][0], proj[f.idx[i]][1]);
+            ctx.closePath();
+            ctx.fillStyle = f.fill;
+            ctx.fill();
+            ctx.strokeStyle = "rgba(157, 180, 184, 0.28)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          });
+
+        // Recessed CRT green seam
+        const s0 = proj[4], s1 = proj[5];
+        const grad = ctx.createLinearGradient(s0[0], s0[1], s1[0], s1[1]);
+        grad.addColorStop(0, "rgba(185, 255, 105, 0.2)");
+        grad.addColorStop(clamp01(greenSweep), "rgba(220, 255, 165, 1)");
+        grad.addColorStop(1, "rgba(185, 255, 105, 0.2)");
+        ctx.beginPath();
+        ctx.moveTo(s0[0], s0[1]);
+        ctx.lineTo(s1[0], s1[1]);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+      }
+
+      let startTime = performance.now();
+      let readyFired = false;
+
+      function renderFrame(now) {
+        if (!motionMql.matches && inViewport && document.visibilityState === "visible" && caseView.hidden) {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = desktopMql.matches ? Math.min(window.devicePixelRatio || 1, 1.5) : 1;
+          const cw = Math.max(1, Math.floor(rect.width * dpr));
+          const ch = Math.max(1, Math.floor(rect.height * dpr));
+          if (canvas.width !== cw || canvas.height !== ch) {
+            canvas.width = cw;
+            canvas.height = ch;
+          }
+
+          const t = (now - startTime) * 0.001;
+          const arrival = clamp01(t / 0.9);
+          const arrivalZ = (1 - Math.pow(1 - arrival, 3)) * 0.55;
+
+          const p = scrollProgress;
+          const sAlign = smoothstep(0.0, 0.4, p);
+          const sPass = smoothstep(0.4, 0.72, p);
+          const sDrop = smoothstep(0.45, 0.85, p);
+          const sPlinth = smoothstep(0.68, 1.0, p);
+
+          pointer.sx = lerp(pointer.sx, fineMql.matches ? pointer.x : 0, 0.08);
+          pointer.sy = lerp(pointer.sy, fineMql.matches ? pointer.y : 0, 0.08);
+          const pxOff = pointer.sx * 0.048 * (1 - sAlign);
+          const pyOff = pointer.sy * 0.032 * (1 - sAlign);
+
+          const isDesktop = desktopMql.matches;
+          const aspect = cw / Math.max(1, ch);
+          const cam0 = !isDesktop ? [0.68, 0.14, 6.75 + arrivalZ] : aspect < 1.35 ? [-0.55, 0.16, 8.7 + arrivalZ] : [-1.15, 0.2, 6.3 + arrivalZ];
+          const look0 = !isDesktop ? [0.68, -0.02, 0] : aspect < 1.35 ? [-0.22, 0, 0] : [-0.72, 0.02, 0];
+
+          let cx = lerp(cam0[0], 0.68, sAlign), cy = lerp(cam0[1], 0.08, sAlign), cz = lerp(cam0[2], 4.75, sAlign);
+          let lx = lerp(look0[0], 0.68, sAlign), ly = lerp(look0[1], 0.04, sAlign), lz = lerp(look0[2], -0.1, sAlign);
+
+          if (p > 0.4) {
+            cx = lerp(cx, 0.68, sPass); cy = lerp(cy, 0.06, sPass); cz = lerp(cz, -0.55, sPass);
+            lx = lerp(lx, 0.68, sPass); ly = lerp(ly, -0.08, sPass); lz = lerp(lz, -3.5, sPass);
+          }
+          if (p > 0.68) {
+            cx = lerp(cx, 0.68, sPlinth); cy = lerp(cy, -0.18, sPlinth); cz = lerp(cz, 0.35, sPlinth);
+            lx = lerp(lx, 0.68, sPlinth); ly = lerp(ly, -0.74, sPlinth); lz = lerp(lz, -3.35, sPlinth);
+          }
+
+          ctx.fillStyle = "#080A0B";
+          ctx.fillRect(0, 0, cw, ch);
+
+          // Subtle cyan mist
+          const mistX = isDesktop ? cw * 0.68 : cw * 0.5;
+          const mist = ctx.createRadialGradient(mistX, ch * 0.48, 10, mistX, ch * 0.48, cw * 0.34);
+          mist.addColorStop(0, "rgba(22, 52, 58, 0.36)");
+          mist.addColorStop(1, "rgba(8, 10, 11, 0)");
+          ctx.fillStyle = mist;
+          ctx.fillRect(0, 0, cw, ch);
+
+          const fovScale = (ch * 0.5) / Math.tan((38 * Math.PI) / 360);
+          const sweep = 0.5 + 0.42 * Math.sin(t * 0.85);
+
+          // Draw Slab C, B, A
+          const slabCPos = [lerp(lerp(0.78, 1.78, sAlign), 0.68, sPlinth), lerp(lerp(-1.0, 0.02, sAlign), -1.24, sDrop), lerp(lerp(-0.48, 0, sAlign), -3.35, sPass)];
+          const slabCRot = [lerp(lerp(0.18, 0, sAlign), 0.05, sDrop) - pyOff, lerp(lerp(-0.34, 0, sAlign), 0, sDrop) + pxOff, lerp(lerp(-0.04, Math.PI / 2, sAlign), 0, sDrop)];
+          drawSlab(2.75 * lerp(1, 1.24, sPlinth), 0.36, 0.96, slabCPos, slabCRot, [cx, cy, cz], [lx, ly, lz], fovScale, cw, ch, sweep, true);
+
+          const slabBPos = [lerp(0.68, -0.42, sAlign), 0.02, 0];
+          const slabBRot = [lerp(-0.14, 0, sAlign) - pyOff, lerp(0.28, 0, sAlign) + pxOff, lerp(0.72, Math.PI / 2, sAlign)];
+          drawSlab(2.85, 0.34, 0.94, slabBPos, slabBRot, [cx, cy, cz], [lx, ly, lz], fovScale, cw, ch, 1 - sweep, false);
+
+          const slabAPos = [lerp(0.62, 0.68, sAlign), lerp(1.04, 1.34, sAlign) + sPass * 0.25, lerp(0.48, 0, sAlign)];
+          const slabARot = [lerp(0.16, 0, sAlign) - pyOff, lerp(-0.32, 0, sAlign) + pxOff, lerp(-0.05, 0, sAlign)];
+          drawSlab(2.65, 0.32, 0.94, slabAPos, slabARot, [cx, cy, cz], [lx, ly, lz], fovScale, cw, ch, sweep, false);
+
+          if (!readyFired) {
+            readyFired = true;
+            canvas.classList.add("is-ready");
+            poster.style.opacity = "0";
+          }
+        } else if (motionMql.matches) {
+          canvas.classList.remove("is-ready");
+          poster.style.opacity = "1";
+        }
+        requestAnimationFrame(renderFrame);
+      }
+
+      window.addEventListener("scroll", updateNavAndScroll, { passive: true });
+      window.addEventListener("resize", updateNavAndScroll, { passive: true });
+      window.addEventListener("hashchange", renderRoute);
+      motionMql.addEventListener("change", updateNavAndScroll);
+      desktopMql.addEventListener("change", updateNavAndScroll);
+
+      renderRoute();
+      requestAnimationFrame(renderFrame);
+    })();
+  </script>
+</body>
+</html>

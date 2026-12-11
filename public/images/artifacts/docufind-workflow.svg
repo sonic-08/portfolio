@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="DocuFind desktop search workflow diagram">
+  <rect width="1200" height="700" fill="#080A0B"/>
+  <rect x="24" y="24" width="1152" height="652" fill="#0D1011" stroke="#303937"/>
+  <text x="56" y="70" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2">WORKFLOW DIAGRAM · DESKTOP SEARCH PROTOTYPE (C++ · SQLITE)</text>
+  <line x1="24" y1="96" x2="1176" y2="96" stroke="#303937"/>
+
+  <!-- Step 1: Select Folder -->
+  <rect x="56" y="176" width="320" height="320" fill="#121617" stroke="#303937"/>
+  <line x1="56" y1="176" x2="376" y2="176" stroke="#7ADFE9" stroke-width="2"/>
+  <text x="84" y="218" fill="#7ADFE9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">01 · FOLDER SELECTION</text>
+  <text x="84" y="258" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">Select Folder</text>
+  <text x="84" y="298" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="15">Traverse local directory tree</text>
+  <text x="84" y="322" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="15">and read file contents in C++.</text>
+  <rect x="84" y="368" width="264" height="84" fill="#080A0B" stroke="#303937"/>
+  <text x="102" y="400" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">/selected-folder/</text>
+  <text x="102" y="426" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">├── notes.md  ├── spec.txt</text>
+
+  <line x1="376" y1="336" x2="430" y2="336" stroke="#ABB5AE" stroke-width="2"/>
+  <polygon points="430,331 440,336 430,341" fill="#ABB5AE"/>
+
+  <!-- Step 2: Keyword Entry & SQLite Index -->
+  <rect x="440" y="176" width="320" height="320" fill="#121617" stroke="#B9FF69"/>
+  <text x="468" y="218" fill="#B9FF69" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">02 · KEYWORD QUERY</text>
+  <text x="468" y="258" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">SQLite Lookup</text>
+  <text x="468" y="298" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="15">Enter keyword terms and query</text>
+  <text x="468" y="322" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="15">the embedded SQLite index.</text>
+  <rect x="468" y="368" width="264" height="84" fill="#080A0B" stroke="#B9FF69"/>
+  <text x="486" y="400" fill="#B9FF69" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">QUERY: "keyword"</text>
+  <text x="486" y="426" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">SQLite FTS / index scan</text>
+
+  <line x1="760" y1="336" x2="814" y2="336" stroke="#B9FF69" stroke-width="2"/>
+  <polygon points="814,331 824,336 814,341" fill="#B9FF69"/>
+
+  <!-- Step 3: Matching Files -->
+  <rect x="824" y="176" width="320" height="320" fill="#121617" stroke="#303937"/>
+  <text x="852" y="218" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">03 · RESULTS</text>
+  <text x="852" y="258" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">Matching Files</text>
+  <text x="852" y="298" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="15">Surface matching local file</text>
+  <text x="852" y="322" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="15">paths and matched lines.</text>
+  <rect x="852" y="368" width="264" height="84" fill="#080A0B" stroke="#303937"/>
+  <text x="870" y="400" fill="#F3F4EF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">MATCH · notes.md</text>
+  <text x="870" y="426" fill="#F3F4EF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">MATCH · spec.txt</text>
+
+  <text x="56" y="564" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Diagram of desktop search workflow; replace with actual application screenshots when supplied.</text>
+</svg>

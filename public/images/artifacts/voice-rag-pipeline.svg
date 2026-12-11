@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="Voice-Enabled RAG pipeline diagram">
+  <rect width="1200" height="700" fill="#080A0B"/>
+  <rect x="24" y="24" width="1152" height="652" fill="#0D1011" stroke="#303937"/>
+  <text x="56" y="70" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2">PIPELINE DIAGRAM · APPLIED AI PROTOTYPE</text>
+  <line x1="24" y1="96" x2="1176" y2="96" stroke="#303937"/>
+
+  <!-- 4 Pipeline Blocks -->
+  <rect x="56" y="180" width="236" height="240" fill="#121617" stroke="#303937"/>
+  <line x1="56" y1="180" x2="292" y2="180" stroke="#7ADFE9" stroke-width="2"/>
+  <text x="78" y="220" fill="#7ADFE9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">01 · INPUT</text>
+  <text x="78" y="260" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Speech Input</text>
+  <text x="78" y="302" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="14">Spoken user query</text>
+  <text x="78" y="324" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="14">captured as audio</text>
+
+  <line x1="292" y1="300" x2="334" y2="300" stroke="#ABB5AE" stroke-width="2"/>
+  <polygon points="334,295 344,300 334,305" fill="#ABB5AE"/>
+
+  <rect x="344" y="180" width="236" height="240" fill="#121617" stroke="#303937"/>
+  <text x="366" y="220" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">02 · ASR</text>
+  <text x="366" y="260" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Transcription</text>
+  <text x="366" y="302" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="14">Speech-to-text turns</text>
+  <text x="366" y="324" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="14">audio into query string</text>
+
+  <line x1="580" y1="300" x2="622" y2="300" stroke="#B9FF69" stroke-width="2"/>
+  <polygon points="622,295 632,300 622,305" fill="#B9FF69"/>
+
+  <rect x="632" y="180" width="236" height="240" fill="#121617" stroke="#B9FF69"/>
+  <text x="654" y="220" fill="#B9FF69" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">03 · VECTOR DB</text>
+  <text x="654" y="260" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Retrieval</text>
+  <text x="654" y="302" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="14">Chunking strategies &amp;</text>
+  <text x="654" y="324" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="14">metadata filtering</text>
+
+  <line x1="868" y1="300" x2="910" y2="300" stroke="#ABB5AE" stroke-width="2"/>
+  <polygon points="910,295 920,300 910,305" fill="#ABB5AE"/>
+
+  <rect x="920" y="180" width="224" height="240" fill="#121617" stroke="#303937"/>
+  <text x="942" y="220" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">04 · GENERATION</text>
+  <text x="942" y="260" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Grounded</text>
+  <text x="942" y="286" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Answer</text>
+  <text x="942" y="324" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="14">Synthesized from top</text>
+  <text x="942" y="346" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="14">retrieved passages</text>
+
+  <rect x="56" y="486" width="1088" height="128" fill="#121617" stroke="#303937"/>
+  <text x="80" y="528" fill="#7ADFE9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">DATASET REFERENCE · ai4bharat/MSMARCO-XI</text>
+  <text x="80" y="566" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="15">Evaluation explores how chunk boundaries, metadata fields, and retrieval scoring alter evidence reaching the model.</text>
+  <text x="80" y="592" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Retrieval benchmark metrics pending supplied evaluation run.</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="DevFlow annotated requirement review demo scenario">
+  <rect width="1200" height="750" fill="#080A0B"/>
+  <rect x="24" y="24" width="1152" height="702" fill="#0D1011" stroke="#303937" stroke-width="1"/>
+
+  <text x="56" y="70" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2">WORKFLOW ILLUSTRATION · MILESTONE EVIDENCE REVIEW</text>
+  <rect x="940" y="48" width="204" height="32" fill="#121617" stroke="#303937"/>
+  <text x="1042" y="69" text-anchor="middle" fill="#7ADFE9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">DEMO SCENARIO</text>
+  <line x1="24" y1="96" x2="1176" y2="96" stroke="#303937" stroke-width="1"/>
+
+  <!-- Left: Requirement 1 (Verified) -->
+  <rect x="56" y="136" width="1088" height="220" fill="#121617" stroke="#303937"/>
+  <line x1="56" y1="136" x2="56" y2="356" stroke="#B9FF69" stroke-width="4"/>
+
+  <text x="88" y="176" fill="#B9FF69" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">REQUIREMENT 01 · EVIDENCE MATCHED</text>
+  <text x="88" y="214" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">Sign-in flow &amp; token issuance</text>
+  <text x="88" y="248" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="15">Client milestone expects verified authentication entry and session issuance.</text>
+
+  <!-- Supporting commit box -->
+  <rect x="88" y="274" width="690" height="54" fill="#080A0B" stroke="#303937"/>
+  <text x="108" y="306" fill="#B9FF69" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">GITHUB COMMIT · SUPPORTING EVIDENCE</text>
+  <text x="415" y="306" fill="#F3F4EF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">feat(auth): verify sign-in handler</text>
+
+  <!-- Status Badge -->
+  <rect x="820" y="274" width="290" height="54" fill="#080A0B" stroke="#B9FF69"/>
+  <text x="965" y="306" text-anchor="middle" fill="#B9FF69" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1">EVIDENCE ATTACHED</text>
+
+  <!-- Requirement 2 (Pending) -->
+  <rect x="56" y="388" width="1088" height="220" fill="#121617" stroke="#303937"/>
+  <line x1="56" y1="388" x2="56" y2="608" stroke="#7ADFE9" stroke-width="4"/>
+
+  <text x="88" y="428" fill="#7ADFE9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">REQUIREMENT 02 · PROOF MISSING</text>
+  <text x="88" y="466" fill="#F3F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">Session revocation test</text>
+  <text x="88" y="500" fill="#ABB5AE" font-family="system-ui, -apple-system, sans-serif" font-size="15">Reviewer sees missing test verification before approving milestone sign-off.</text>
+
+  <rect x="88" y="526" width="690" height="54" fill="#080A0B" stroke="#303937" stroke-dasharray="4 4"/>
+  <text x="108" y="558" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">NO MATCHING VERIFICATION RUN YET · REVOCATION SUITE</text>
+
+  <rect x="820" y="526" width="290" height="54" fill="#080A0B" stroke="#7ADFE9"/>
+  <text x="965" y="558" text-anchor="middle" fill="#7ADFE9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1">PENDING SIGN-OFF</text>
+
+  <!-- Footer Strip -->
+  <rect x="56" y="636" width="1088" height="54" fill="#080A0B" stroke="#303937"/>
+  <text x="80" y="668" fill="#ABB5AE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">MILESTONE DECISION: HOLD SIGN-OFF UNTIL SESSION REVOCATION EVIDENCE IS LINKED</text>
+</svg>

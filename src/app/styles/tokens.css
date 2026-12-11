@@ -1,0 +1,17 @@
+:root {
+  /* Lab / Aperture Surfaces */
+  --lab-canvas: #0b0e10;
+  --lab-ceramic: #1c2225;
+  --lab-metal: #a6b1ae;
+  --lab-text: #f4f3eb;
+  --lab-text-secondary: #aab6b0;
+  --lab-signal: #b9ff69;
+
+  /* Work / Warm-Paper Surfaces */
+  --paper-bg: #f2f0e7;
+  --paper-bg-alt: #e9e7dc;
+  --paper-ink: #121914;
+  --paper-ink-secondary: #47534a;
+  --paper-rule: #c5cbc0;
+  --paper-accent: #345a24;
+}
